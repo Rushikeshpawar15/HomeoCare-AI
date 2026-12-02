@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ clinic }}</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+/* Homeo careAI – light green theme. Replaces style.css + dashboard.css in login, recover and dashboard. */
+:root{--bg:#f6fbf1;--panel:#fff;--ink:#2b2f33;--muted:#6b7480;--line:#dcdfe3;--g:#549130;--btn:#a3da7e;--btnink:#10200a;--soft:#e6f4d9;--band:#cfe9b8;--bandink:#1d3410;--orange:#e8731a;--err:#b3261e;--err-bg:#fdeeee;--ok:#2d6a1a;--ok-bg:#e9f6df}
+@media (prefers-color-scheme:dark){:root{--bg:#15181b;--panel:#1d2125;--ink:#eceff1;--muted:#9aa3ab;--line:#31373d;--g:#8fc768;--btn:#8fc768;--soft:#26391b;--band:#2c4a1c;--bandink:#e8f5dc;--err:#ff9c94;--err-bg:#33191a;--ok:#b9e59c;--ok-bg:#22351a}}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 14px/1.5 'Poppins',system-ui,sans-serif}
+h1,h2,h3{margin:0;font-weight:600}h2{font-size:22px}h3{font-size:15px;margin:18px 0 10px}
+a{color:var(--g)}.muted{color:var(--muted);font-size:13px}
+.logo{display:flex;align-items:center}
+.brand{display:flex;align-items:center;gap:10px}.brand h1{font-size:17px}
+/* buttons + inputs */
+.btn{display:inline-block;padding:10px 16px;border:1px solid var(--line);border-radius:4px;background:var(--panel);color:var(--ink);font:500 14px 'Poppins',sans-serif;cursor:pointer;text-decoration:none}
+.btn.primary{background:var(--btn);border-color:transparent;color:var(--btnink);font-weight:600}.btn.primary:hover{filter:brightness(.94)}
+.btn.danger{color:var(--err);border-color:var(--err);margin-top:20px}.btn.icon{padding:4px 11px;font-size:18px}
+.tool{padding:4px 10px;border:1px solid var(--line);border-radius:4px;background:none;color:var(--g);font:500 12px 'Poppins',sans-serif;cursor:pointer}
+input,select,textarea{width:100%;padding:11px 13px;border:1px solid var(--line);border-radius:4px;background:var(--panel);color:var(--ink);font:400 14px 'Poppins',sans-serif;outline:none}
+textarea{min-height:84px;resize:vertical}
+input:focus,select:focus,textarea:focus{border-color:var(--g);box-shadow:0 0 0 3px rgba(84,145,48,.2)}
+.form{display:grid;gap:12px}
+.notice{margin:0;padding:10px 12px;border-left:3px solid var(--line);background:var(--soft);font-size:13px}
+.notice.error{color:var(--err);background:var(--err-bg);border-color:var(--err)}.notice.ok{color:var(--ok);background:var(--ok-bg);border-color:var(--g)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:20px}
+/* auth pages */
+.topbar{background:var(--panel);border-bottom:1px solid var(--line);padding:14px 28px}
+.wm{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none}
+.wm b{display:block;font-size:22px;font-weight:600;line-height:1.1;letter-spacing:-.3px}.wm b em{font-style:normal;color:var(--orange);font-weight:700}
+.wm small{display:block;font-size:10.5px;color:var(--muted);letter-spacing:.14em;text-transform:uppercase;margin-top:2px}
+.band{background:var(--band);color:var(--bandink);padding:30px 28px}.band h2{font-size:28px;font-weight:500}.band p{margin:4px 0 0;font-size:13px}
+.authpage{display:flex;flex-direction:column;min-height:100vh}
+.auth{flex:1;padding:32px 20px 48px}
+.auth-card{max-width:460px;margin:0 auto;padding:0}
+.tabs{display:flex;border-bottom:1px solid var(--line)}
+.tabs button{flex:1;padding:15px;border:0;background:none;font:500 14px 'Poppins',sans-serif;color:var(--muted);cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-1px}
+.tabs button.on{color:var(--g);border-bottom-color:var(--g)}
+.pad{padding:28px 30px 30px;display:grid;gap:14px}.pad h2{font-size:20px}.pad p{margin:0}
+.fl{text-align:center}
+/* dashboard shell */
+.shell{display:grid;grid-template-columns:250px 1fr;min-height:100vh}
+.side{background:var(--panel);border-right:1px solid var(--line);padding:22px 16px;display:flex;flex-direction:column;gap:22px;position:sticky;top:0;height:100vh}
+#nav{display:grid;gap:4px}
+#nav button{text-align:left;padding:11px 14px;border:0;border-radius:4px;background:none;color:var(--muted);font:500 14px 'Poppins',sans-serif;cursor:pointer}
+#nav button:hover{background:var(--soft)}#nav button.on{background:var(--soft);color:var(--g);box-shadow:inset 3px 0 0 var(--g)}
+.me{margin-top:auto;display:grid;gap:10px;font-size:13px}.me span{font-weight:500}
+.main{padding:30px 34px;min-width:0}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px}.top input{width:240px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:18px 0}
+.stat{background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--btn);border-radius:6px;padding:16px 18px}
+.stat b{display:block;font-size:30px;font-weight:600;color:var(--g)}.stat span{color:var(--muted);font-size:13px}
+.tw{padding:0;overflow-x:auto}table{width:100%;border-collapse:collapse}
+th{text-align:left;font-size:12px;color:var(--bandink);background:var(--band);padding:11px 16px;font-weight:600}
+td{padding:13px 16px;border-top:1px solid var(--line)}tbody tr[data-id]{cursor:pointer}tbody tr[data-id]:hover{background:var(--soft)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line)}.row:first-of-type{border-top:0}
+.row b{display:block}.when{font-size:13px;color:var(--muted);white-space:nowrap}.acts{display:flex;align-items:center;gap:8px}
+.chip{padding:2px 10px;border-radius:99px;font-size:12px;font-weight:500;background:var(--soft);color:var(--g)}
+.chip.completed{background:var(--ok-bg);color:var(--ok)}.chip.cancelled{background:var(--err-bg);color:var(--err)}.chip.med{background:#fdeedd;color:#a4530c}
+.rec{border:1px solid var(--line);border-radius:6px;padding:12px 14px;margin-bottom:10px}.rec header{display:flex;justify-content:space-between;gap:8px;align-items:center}.rec p{margin:8px 0 0}
+.overlay{position:fixed;inset:0;background:rgba(20,30,15,.4);display:flex;justify-content:flex-end;z-index:20}
+.drawer{width:min(440px,100%);height:100%;overflow:auto;background:var(--panel);padding:24px}
+.drawer-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+#chat{width:100%;height:calc(100vh - 60px);border:1px solid var(--line);border-radius:6px;background:var(--panel)}
+@media(max-width:820px){.shell{grid-template-columns:1fr}.side{position:static;height:auto;flex-direction:row;flex-wrap:wrap;align-items:center;gap:10px}#nav{grid-auto-flow:column;order:3;width:100%;overflow-x:auto}.me{margin:0 0 0 auto;grid-auto-flow:column;align-items:center}.main{padding:20px 16px}.stats{grid-template-columns:1fr 1fr 1fr}}
+@media(max-width:560px){.topbar{padding:12px 16px}.pad{padding:24px 20px}.top input{width:100%}.stat b{font-size:24px}}
+</style>
+</head>
+<body class="shell">
+<aside class="side">
+  <div class="brand"><div class="logo"><svg width="30" height="34" viewBox="0 0 40 44" aria-hidden="true"><path d="M20 2C11 12 5 19 5 27a15 15 0 0 0 30 0C35 19 29 12 20 2Z" fill="#8fcf6a"/><path d="M20 40c0-9 4-15 13-18-1 10-6 17-13 18Z" fill="#e8731a"/><text x="17" y="31" text-anchor="middle" font-family="Poppins,Arial,sans-serif" font-size="12" font-weight="700" fill="#fff">AI</text></svg></div><h1>{{ clinic }}</h1></div>
+  <nav id="nav">
+    <button data-v="overview" class="on">Overview</button><button data-v="patients">Patients</button>
+    <button data-v="appts">Appointments</button><button data-v="assistant">Assistant</button>
+  </nav>
+  <div class="me"><span>{{ name }}</span><a class="btn" href="/logout">Sign out</a></div>
+</aside>
+<main class="main">
+  <section class="view" id="v-overview"><h2>Overview</h2><div class="stats" id="stats"></div>
+    <div class="card"><h3>Next appointments</h3><div id="next"></div></div></section>
+
+  <section class="view" id="v-patients" hidden><div class="top"><h2>Patients</h2>
+    <div class="top"><input id="q" placeholder="Search name or mobile"><button class="btn primary" id="addp">Add patient</button></div></div>
+    <div class="card tw"><table><thead><tr><th>Name</th><th>Mobile</th><th>Age / Gender</th><th>Last visit</th></tr></thead><tbody id="ptable"></tbody></table></div></section>
+
+  <section class="view" id="v-appts" hidden><h2>Appointments</h2>
+    <div class="card form" style="margin-bottom:18px"><h3>Schedule an appointment</h3>
+      <select id="a-pat"></select><input type="datetime-local" id="a-when"><input id="a-why" placeholder="Reason (optional)">
+      <button class="btn primary" id="a-save">Schedule and send SMS</button><p class="notice" id="a-msg" hidden></p></div>
+    <div class="card"><div id="alist"></div></div></section>
+
+  <section class="view" id="v-assistant" hidden><iframe id="chat" title="Assistant"></iframe></section>
+</main>
+
+<div class="overlay" id="drawer" hidden><aside class="drawer" id="dbody"></aside></div>
+<div class="overlay" id="modal" hidden><aside class="drawer"><div class="drawer-head"><h2>New patient</h2><button class="btn icon" data-close>×</button></div>
+  <div class="form"><input id="p-name" placeholder="Full name"><input id="p-phone" placeholder="Mobile number" inputmode="tel">
+    <input id="p-age" type="number" min="0" placeholder="Age"><select id="p-gender"><option value="">Gender</option><option>Female</option><option>Male</option><option>Other</option></select>
+    <textarea id="p-notes" placeholder="Notes (optional)"></textarea><button class="btn primary" id="p-save">Save patient</button><p class="notice error" id="p-msg" hidden></p></div></aside></div>
+
+<script>
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const local = () => new Date(Date.now() - new Date().getTimezoneOffset() * 6e4).toISOString().slice(0, 16);
+const fmt = (s) => new Date(s).toLocaleString([], { weekday: "short", day: "numeric", month: "short", hour: "numeric", minute: "2-digit" });
+async function api(url, method = "GET", body) {
+  const r = await fetch(url, { method, headers: body ? { "Content-Type": "application/json" } : {}, body: body && JSON.stringify(body) });
+  if (r.status === 401) location.href = "/login";
+  const d = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(d.error || "Something went wrong");
+  return d;
+}
+const say = (el, text, kind) => { el.hidden = false; el.className = "notice " + (kind || ""); el.textContent = text; };
+let patients = [], appts = [];
+
+function show(v) {
+  document.querySelectorAll(".view").forEach((e) => (e.hidden = e.id !== "v-" + v));
+  document.querySelectorAll("#nav button").forEach((b) => b.classList.toggle("on", b.dataset.v === v));
+  if (v === "assistant" && !$("#chat").getAttribute("src")) $("#chat").src = "/chat";
+}
+$("#nav").onclick = (e) => e.target.dataset.v && show(e.target.dataset.v);
+document.addEventListener("click", (e) => {
+  if (e.target.id === "drawer" || e.target.id === "modal" || e.target.dataset.close !== undefined) { $("#drawer").hidden = $("#modal").hidden = true; }
+});
+
+const inner = (a) => `<div><b>${esc(a.patient_name)}</b><span class="muted">${esc(a.reason || "Consultation")}</span></div><div class="when">${fmt(a.starts_at)}</div>`;
+const row = (a) => `<div class="row">${inner(a)}</div>`;
+
+async function load() {
+  [patients, appts] = await Promise.all([api("/api/patients"), api("/api/appointments")]);
+  const now = local(), today = now.slice(0, 10), sch = appts.filter((a) => a.status === "scheduled");
+  const up = sch.filter((a) => a.starts_at >= now);
+  $("#stats").innerHTML = [["Patients", patients.length], ["Today", sch.filter((a) => a.starts_at.startsWith(today)).length], ["Upcoming", up.length]]
+    .map(([k, v]) => `<div class="stat"><b>${v}</b><span>${k}</span></div>`).join("");
+  $("#next").innerHTML = up.slice(0, 6).map(row).join("") || `<p class="muted">No upcoming appointments.</p>`;
+  plist();
+  $("#a-pat").innerHTML = `<option value="">Select patient</option>` + patients.map((p) => `<option value="${p.id}">${esc(p.name)}</option>`).join("");
+  $("#alist").innerHTML = [...appts].reverse().map((a) => `<div class="row">${inner(a)}
+    <div class="acts"><span class="chip ${a.status}">${a.status}</span>${a.status === "scheduled" ? `<button class="tool" data-a="${a.id}" data-s="completed">Done</button><button class="tool" data-a="${a.id}" data-s="cancelled">Cancel</button>` : ""}</div></div>`).join("") || `<p class="muted">No appointments yet.</p>`;
+}
+function plist() {
+  const q = $("#q").value.toLowerCase();
+  $("#ptable").innerHTML = patients.filter((p) => (p.name + p.phone).toLowerCase().includes(q)).map((p) =>
+    `<tr data-id="${p.id}"><td><b>${esc(p.name)}</b></td><td>${esc(p.phone)}</td><td>${esc([p.age, p.gender].filter(Boolean).join(" · "))}</td><td>${p.last_visit ? esc(p.last_visit) : "—"}</td></tr>`).join("")
+    || `<tr><td colspan="4" class="muted">No patients yet. Add your first patient.</td></tr>`;
+}
+$("#q").oninput = plist;
+$("#ptable").onclick = (e) => { const tr = e.target.closest("tr[data-id]"); if (tr) openPatient(tr.dataset.id); };
+
+$("#addp").onclick = () => { $("#modal").hidden = false; $("#p-msg").hidden = true; };
+$("#p-save").onclick = async () => {
+  try {
+    await api("/api/patients", "POST", { name: $("#p-name").value, phone: $("#p-phone").value, age: $("#p-age").value, gender: $("#p-gender").value, notes: $("#p-notes").value });
+    $("#modal").hidden = true; document.querySelectorAll("#modal input, #modal textarea").forEach((i) => (i.value = "")); load();
+  } catch (e) { say($("#p-msg"), e.message, "error"); }
+};
+
+async function openPatient(id) {
+  const p = await api("/api/patients/" + id);
+  $("#dbody").innerHTML = `<div class="drawer-head"><h2>${esc(p.name)}</h2><button class="btn icon" data-close>×</button></div>
+    <p class="muted">${esc(p.phone)}${p.age ? " · " + esc(p.age) + " yrs" : ""}${p.gender ? " · " + esc(p.gender) : ""}</p>${p.notes ? `<p>${esc(p.notes)}</p>` : ""}
+    <h3>Add visit record</h3><div class="form"><input type="date" id="r-date" value="${local().slice(0, 10)}">
+      <textarea id="r-hist" placeholder="Medical history and symptoms"></textarea><input id="r-med" placeholder="Medicine given (name, potency, dose)">
+      <textarea id="r-notes" placeholder="Advice and follow-up (optional)"></textarea><button class="btn primary" id="r-save">Save record</button><p class="notice error" id="r-msg" hidden></p></div>
+    <h3>History</h3>${p.records.map((r) => `<article class="rec"><header><b>${esc(r.visit_date)}</b><span class="chip med">${esc(r.medicine)}</span></header><p>${esc(r.history)}</p>${r.notes ? `<p class="muted">${esc(r.notes)}</p>` : ""}</article>`).join("") || `<p class="muted">No records yet.</p>`}
+    <button class="btn danger" id="p-del">Delete patient</button>`;
+  $("#drawer").hidden = false;
+  $("#r-save").onclick = async () => {
+    try { await api(`/api/patients/${id}/records`, "POST", { visit_date: $("#r-date").value, history: $("#r-hist").value, medicine: $("#r-med").value, notes: $("#r-notes").value }); await openPatient(id); load(); }
+    catch (e) { say($("#r-msg"), e.message, "error"); }
+  };
+  $("#p-del").onclick = async () => { if (confirm(`Delete ${p.name} and all their records?`)) { await api("/api/patients/" + id, "DELETE"); $("#drawer").hidden = true; load(); } };
+}
+
+$("#a-when").min = local();
+$("#a-save").onclick = async () => {
+  try {
+    const d = await api("/api/appointments", "POST", { patient_id: $("#a-pat").value, starts_at: $("#a-when").value, reason: $("#a-why").value });
+    say($("#a-msg"), d.sms === "sent" ? "Scheduled. Confirmation SMS sent to the patient." : `Scheduled. SMS status: ${d.sms}.`, d.sms === "sent" ? "ok" : "");
+    $("#a-why").value = ""; load();
+  } catch (e) { say($("#a-msg"), e.message, "error"); }
+};
+$("#alist").onclick = async (e) => { const a = e.target.dataset.a; if (a) { await api("/api/appointments/" + a, "PATCH", { status: e.target.dataset.s }); load(); } };
+load();
+</script>
+</body>
+</html>

@@ -2,3 +2,9 @@
 __pycache__/
 *.pyc
 .env
+practice.db
+data/
+vectorstore/
+hf_cache/
+Screenshot*.png
+reset_pw.py
